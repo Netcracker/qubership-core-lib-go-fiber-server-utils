@@ -58,14 +58,12 @@ func getTenantId(ctx context.Context) string {
 }
 
 func getXChannelRequestId(ctx context.Context) string {
-	if ctx == nil {
-		return emptyValue
+	if ctx != nil {
+		abstractChannelRequestId := ctx.Value(xchannelrequestid.X_CHANNEL_REQUEST_ID_CONTEXT_NAME)
+		if abstractChannelRequestId != nil {
+			channelRequestId := abstractChannelRequestId.(xchannelrequestid.XChannelRequestId)
+			return channelRequestId.GetChannelRequestId()
+		}
 	}
-	xChannelRequestIdContextObject, err := xchannelrequestid.Of(ctx)
-	if err != nil {
-		logger.Debugf("can not get xChannelRequestIdContextObject from context: %v", err)
-		return emptyValue
-	}
-
-	return xChannelRequestIdContextObject.GetChannelRequestId()
+	return emptyValue
 }

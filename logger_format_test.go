@@ -74,6 +74,11 @@ func (suite *LoggerSuite) TestGetLoggerXChannelRequestId() {
 	assert.Equal(suite.T(), x_channel_request_id_value, getXChannelRequestId(ctx))
 }
 
+func (suite *LoggerSuite) TestGetEmptyLoggerXChannelRequestId() {
+	ctx := context.Background()
+	assert.Equal(suite.T(), placeholder, getXChannelRequestId(ctx))
+}
+
 func (suite *LoggerSuite) TestGetEmptyLoggerTenantId() {
 	ctx := context.Background()
 	assert.Equal(suite.T(), placeholder, getTenantId(ctx))
