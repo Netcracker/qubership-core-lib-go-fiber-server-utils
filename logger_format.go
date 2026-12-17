@@ -37,9 +37,7 @@ func getContextIdentifier(_ context.Context) string {
 
 func getRequestId(ctx context.Context) string {
 	if ctx != nil {
-		abstractRequestId := ctx.Value(xrequestid.X_REQUEST_ID_COTEXT_NAME)
-		if abstractRequestId != nil {
-			requestId := abstractRequestId.(xrequestid.XRequestId)
+		if requestId, ok := ctx.Value(xrequestid.X_REQUEST_ID_COTEXT_NAME).(xrequestid.XRequestId); ok {
 			return requestId.GetRequestId()
 		}
 	}
@@ -48,9 +46,7 @@ func getRequestId(ctx context.Context) string {
 
 func getTenantId(ctx context.Context) string {
 	if ctx != nil {
-		abstractTenantId := ctx.Value(tenant.TenantContextName)
-		if abstractTenantId != nil {
-			tenantId := abstractTenantId.(tenant.TenantContextObject)
+		if tenantId, ok := ctx.Value(tenant.TenantContextName).(tenant.TenantContextObject); ok {
 			return tenantId.GetTenant()
 		}
 	}
@@ -59,9 +55,7 @@ func getTenantId(ctx context.Context) string {
 
 func getXChannelRequestId(ctx context.Context) string {
 	if ctx != nil {
-		abstractChannelRequestId := ctx.Value(xchannelrequestid.X_CHANNEL_REQUEST_ID_CONTEXT_NAME)
-		if abstractChannelRequestId != nil {
-			channelRequestId := abstractChannelRequestId.(xchannelrequestid.XChannelRequestId)
+		if channelRequestId, ok := ctx.Value(xchannelrequestid.X_CHANNEL_REQUEST_ID_CONTEXT_NAME).(xchannelrequestid.XChannelRequestId); ok {
 			return channelRequestId.GetChannelRequestId()
 		}
 	}

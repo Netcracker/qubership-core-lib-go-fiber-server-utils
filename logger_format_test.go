@@ -74,6 +74,16 @@ func (suite *LoggerSuite) TestGetLoggerXChannelRequestId() {
 	assert.Equal(suite.T(), x_channel_request_id_value, getXChannelRequestId(ctx))
 }
 
+func (suite *LoggerSuite) TestUnexpectedContextValueTypesDoNotPanic() {
+	ctx := context.Background()
+	ctx = context.WithValue(ctx, xchannelrequestid.X_CHANNEL_REQUEST_ID_CONTEXT_NAME, "not-an-object")
+	ctx = context.WithValue(ctx, tenant.TenantContextName, 42)
+	ctx = context.WithValue(ctx, xrequestid.X_REQUEST_ID_COTEXT_NAME, struct{}{})
+	assert.Equal(suite.T(), placeholder, getXChannelRequestId(ctx))
+	assert.Equal(suite.T(), placeholder, getTenantId(ctx))
+	assert.Equal(suite.T(), placeholder, getRequestId(ctx))
+}
+
 func (suite *LoggerSuite) TestGetEmptyLoggerXChannelRequestId() {
 	ctx := context.Background()
 	assert.Equal(suite.T(), placeholder, getXChannelRequestId(ctx))
