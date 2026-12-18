@@ -1,12 +1,12 @@
 module github.com/netcracker/qubership-core-lib-go-fiber-server-utils/v3
 
-go 1.26.5
+go 1.27.0
 
 require (
 	github.com/gofiber/fiber/v3 v3.8.0
-	github.com/netcracker/qubership-core-lib-go-actuator-common/v2 v2.13.1
-	github.com/netcracker/qubership-core-lib-go-error-handling/v3 v3.8.1
-	github.com/netcracker/qubership-core-lib-go/v3 v3.16.1
+	github.com/netcracker/qubership-core-lib-go-actuator-common/v2 v2.13.2
+	github.com/netcracker/qubership-core-lib-go-error-handling/v3 v3.8.2
+	github.com/netcracker/qubership-core-lib-go/v3 v3.16.2
 	github.com/openzipkin/zipkin-go v0.4.3
 	github.com/prometheus/client_golang v1.25.0
 	github.com/prometheus/client_model v0.6.3
