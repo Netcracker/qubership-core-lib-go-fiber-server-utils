@@ -4,7 +4,7 @@ go 1.26.2
 
 require (
 	github.com/gofiber/adaptor/v2 v2.2.1
-	github.com/gofiber/fiber/v2 v2.52.13
+	github.com/gofiber/fiber/v2 v2.52.14
 	github.com/netcracker/qubership-core-lib-go-actuator-common/v2 v2.6.4
 	github.com/netcracker/qubership-core-lib-go-error-handling/v3 v3.5.3
 	github.com/netcracker/qubership-core-lib-go/v3 v3.10.0
